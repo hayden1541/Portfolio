@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>백동훈 물류·SCM 포트폴리오</title>
-<meta name="claude:search" content="자동차 CKD 수출 물류·SCM 경력자의 개인 포트폴리오 웹사이트. 인도 CKD 수출센터 운영 성과, 경력 타임라인, 데이터 개선 프로젝트, 자격증과 수상, 채용 제안 양식을 한 페이지에 담았다. 짙은 남색 바탕에 주황 포인트, 인도 지도와 컨테이너 항만 사진이 들어간 기업형 랜딩 페이지 스타일.">
+<meta name="claude:search" content="자동차 CKD 수출 물류·SCM 경력자의 개인 포트폴리오 웹사이트. 인도 CKD 수출센터 운영 성과, 경력 타임라인, 데이터 개선 프로젝트와 대시보드 화면, 눌러서 실물을 볼 수 있는 자격증·상장, 채용 제안 양식을 한 페이지에 담았다. 짙은 남색 바탕에 주황 포인트, 인도 지도와 컨테이너 항만 사진이 들어간 기업형 랜딩 페이지 스타일.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="자동차 CKD 수출 물류·SCM 경력 3년 7개월. 인도 CKD 수출센터 운영 성과와 데이터 개선 프로젝트를 정리한 백동훈의 포트폴리오.">
 <link rel="alternate" hreflang="ko" href="https://hayden1541.github.io/Portfolio/">
@@ -88,9 +88,6 @@ img{display:block;max-width:100%}
 .track i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--orange2),var(--orange))}
 .meter b{font:800 26px/1 Inter,sans-serif;letter-spacing:-.02em}
 .meter b small{font-size:15px;font-weight:700}
-.minis{display:flex;gap:12px;margin-top:auto;padding-top:18px;align-items:center}
-.minis svg{height:62px;flex:1}
-.minis .box{background:var(--pale);border-radius:4px}
 .more{grid-column:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:#fff;border:1px solid var(--edge);border-radius:10px}
 .more div{padding:16px 20px}
 .more div+div{border-left:1px solid var(--edge)}
@@ -160,16 +157,34 @@ img{display:block;max-width:100%}
 .subhead h3{margin:0;font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.03em}
 .subhead span{color:var(--muted);font-size:15px}
 .certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.cert{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:26px 26px 22px;display:flex;flex-direction:column}
+.cert{--cp:26px;position:relative;background:#fff;border:1px solid var(--edge);border-radius:12px;padding:var(--cp) var(--cp) 22px;display:flex;flex-direction:column}
 .cert.hl{border:2px solid var(--orange)}
 .cert .ic{width:52px;height:52px;border-radius:12px;background:var(--navy);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
 .cert .ic svg{width:28px;height:28px;stroke:var(--orange2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .cert h4{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
 .cert .by{color:var(--muted);font-size:15px;margin-top:4px}
-.cert p{margin:10px 0 0;color:#2f3846;font-size:16px}
-.cert time{display:block;margin-top:auto;padding-top:16px;border-top:1px solid var(--edge);color:var(--orange);font:800 17px/1 Inter,sans-serif;letter-spacing:.03em;margin-top:20px}
+.cert p{margin:10px 0 20px;color:#2f3846;font-size:16px}
+.cert time{display:block;margin-top:auto;padding-top:16px;border-top:1px solid var(--edge);color:var(--orange);font:800 17px/1 Inter,sans-serif;letter-spacing:.03em}
+.cert .doc{display:flex;align-items:center;justify-content:center;height:196px;margin:calc(-1*var(--cp)) calc(-1*var(--cp)) 20px;padding:18px;border:0;border-radius:11px 11px 0 0;background:var(--navy);cursor:zoom-in;position:relative}
+.cert .doc img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:3px;box-shadow:0 10px 24px rgba(0,0,0,.45);transition:transform .25s ease}
+.see{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--orange);color:#fff;font-size:13px;font-weight:700;line-height:1}
+.see svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.cert:hover .doc img,.aw:hover .docs img{transform:translateY(-3px)}
+.doc:focus-visible,.docs:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.cert.has-doc,.aw.has-doc{cursor:zoom-in}
+.cert.wide{grid-column:1/-1;display:grid;grid-template-columns:52px minmax(0,1fr) auto;column-gap:22px;align-items:center}
+.cert.wide .ic{margin:0}
+.cert.wide p{margin:6px 0 0}
+.cert.wide time{margin:0;padding:0;border:0}
 .awards{display:grid;gap:12px}
-.aw{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:20px;align-items:center;background:#fff;border:1px solid var(--edge);border-radius:12px;padding:20px 24px}
+.aw{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) auto 112px;gap:20px;align-items:center;background:#fff;border:1px solid var(--edge);border-radius:12px;padding:16px 16px 16px 24px}
+.aw .docs{position:relative;display:flex;align-items:center;justify-content:center;height:104px;border:0;border-radius:8px;background:var(--navy);padding:10px;cursor:zoom-in}
+.aw .docs img{height:84px;width:auto;border-radius:2px;box-shadow:0 6px 14px rgba(0,0,0,.45);transition:transform .25s ease}
+.aw .docs img+img{margin-left:-30px;transform:rotate(5deg)}
+.aw:hover .docs img+img{transform:translateY(-3px) rotate(5deg)}
+.aw .docs span{position:absolute;right:6px;bottom:6px;padding:4px 8px;border-radius:999px;background:var(--orange);color:#fff;font-size:12px;font-weight:700;line-height:1}
+.news{display:inline-block;margin-top:6px;color:#1f5fc2;font-size:14px;font-weight:700;text-decoration:none}
+.news:hover{text-decoration:underline}
 .aw .medal{width:56px;height:56px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;color:var(--orange2);font:800 15px/1 Inter,sans-serif}
 .aw h4{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em}
 .aw p{margin:4px 0 0;color:var(--muted);font-size:15px}
@@ -218,12 +233,51 @@ textarea.cf-input{min-height:120px;resize:vertical}
 .links a{text-decoration:none;color:#fff;font-weight:600}
 .links a:hover{color:var(--orange2)}
 .copy{width:100%;border-top:1px solid var(--line);padding-top:18px;font:500 13px/1.5 Inter,"Noto Sans KR",sans-serif;color:#8592a3}
+/* data modeling portfolio */
+.pf{background:var(--navy);color:#fff;padding-block:clamp(48px,5vw,80px);border-top:1px solid var(--line)}
+.pf .sec-lead{color:#c3ccd7}
+.pf .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-18px 0 28px;color:#9fb0c4;font-size:14px}
+.pf .meta b{color:#fff;font-weight:700}
+.shots{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.shot{margin:0;background:#0f2034;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s}
+.shot:hover{border-color:rgba(242,138,30,.7)}
+.shot .bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line);color:#c9d2dd;font:600 13px/1 Inter,"Noto Sans KR",sans-serif}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:#33465e;flex:none}
+.shot .bar i:first-child{background:var(--orange)}
+.shot .bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shot .bar em{margin-left:auto;font-style:normal;color:#8f9cad;font-weight:500;white-space:nowrap}
+.shot button{display:block;width:100%;padding:0;border:0;background:#2b2b2b;cursor:zoom-in}
+.shot img{width:100%;height:auto}
+.shot figcaption{padding:14px 18px;color:#c9d2dd;font-size:15px;border-top:1px solid var(--line)}
+.shot figcaption b{color:#fff}
+.story{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.story div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.story div.key{border-color:rgba(242,138,30,.65);background:rgba(242,138,30,.06)}
+.story span{display:block;color:var(--orange2);font-size:14px;font-weight:800;margin-bottom:8px}
+.story p{margin:0;color:#dfe5ec;font-size:15px}
+.go-pf{display:inline-block;margin-top:12px;color:#1f5fc2;font-weight:700;font-size:15px;text-decoration:none}
+.go-pf:hover{text-decoration:underline}
+dialog.lb{padding:0;border:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:rgba(5,12,22,.97);color:#fff}
+dialog.lb::backdrop{background:rgba(5,12,22,.9)}
+.lb .lb-in{width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;padding:calc(56px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.lb img{width:min(100%,2200px);max-width:none;height:auto;border-radius:6px}
+.lb figure{margin:auto 0;width:100%}
+.lb .lb-set{display:flex;flex-wrap:wrap;gap:20px;justify-content:safe center;align-items:flex-start}
+.lb .lb-set img{flex:none}
+.lb.docs .lb-set img{width:auto;max-width:100%;max-height:calc(100dvh - 150px);border-radius:3px;background:#fff}
+.lb figcaption{margin-top:14px;text-align:center;color:#d5dde7;font-size:15px}
+.lb figcaption:empty{display:none}
+.lb .x{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:rgba(11,26,43,.8);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.lb .hint{position:fixed;left:16px;top:calc(22px + env(safe-area-inset-top,0px));color:#aeb9c7;font-size:14px}
+@media(max-width:1100px){.story{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.lb img{width:1200px}.lb.docs .lb-set img{width:auto;max-height:none}.shot .bar em{display:none}.aw{grid-template-columns:48px minmax(0,1fr) 96px;gap:14px;padding:16px}.aw .medal{width:48px;height:48px}.aw .who{grid-column:2;grid-row:2;text-align:left}.aw .docs{grid-column:3;grid-row:1/3;height:120px}.cert.wide{grid-template-columns:52px minmax(0,1fr)}.cert.wide time{grid-column:2;margin-top:10px}}
+@media(max-width:640px){.story{grid-template-columns:minmax(0,1fr)}}
 /* responsive */
 @media(max-width:1180px){.nav{display:none}.menu{display:inline-flex;align-items:center;justify-content:center}.drawer.open{display:block;border-top:1px solid var(--line);padding:8px max(4vw,16px) 16px}.drawer a{display:block;color:#fff;text-decoration:none;font:600 16px/1 Inter,sans-serif;padding:14px 0;border-bottom:1px solid var(--line)}}
 @media(max-width:1100px){.proof .wrap{grid-template-columns:minmax(0,1fr)}.more{grid-column:1}.exp-head{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.skills{grid-template-columns:minmax(0,1fr)}.contact .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:960px){.hero-text{max-width:none}.hero-art{position:relative;width:auto;margin:0 calc(-1*max(4vw,16px));aspect-ratio:746/354}.hero-art img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%);mask-image:linear-gradient(180deg,transparent 0,#000 18%)}.hero .wrap{padding-bottom:0}.kpis .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(3){border-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}.wedge{display:none}.certs{grid-template-columns:repeat(2,minmax(0,1fr))}.exp-art{width:100%;opacity:.45}}
 @media(max-width:760px){.projects{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.cards3{grid-template-columns:minmax(0,1fr)}.top .wrap{height:64px}.logo{font-size:17px}.resume{padding:9px 14px;font-size:13px}.kpis .wrap{grid-template-columns:minmax(0,1fr)}.kpi+.kpi{border-left:0;border-top:1px solid var(--line)}.kpi{padding:20px 4px}.more{grid-template-columns:repeat(2,minmax(0,1fr))}.more div:nth-child(3){border-left:0}.more div:nth-child(n+3){border-top:1px solid var(--edge)}.facts,.steps,.certs,.grid2{grid-template-columns:minmax(0,1fr)}.aw{grid-template-columns:48px minmax(0,1fr);gap:14px}.aw .medal{width:48px;height:48px}.aw .who{grid-column:1/-1;text-align:left}.ctas{gap:10px}.ctas .btn{flex:1;justify-content:center;padding:14px 14px;font-size:15px;gap:8px}.pj,.sk,.cert{padding:22px}}
+@media(max-width:640px){.cards3{grid-template-columns:minmax(0,1fr)}.top .wrap{height:64px}.logo{font-size:17px}.resume{padding:9px 14px;font-size:13px}.kpis .wrap{grid-template-columns:minmax(0,1fr)}.kpi+.kpi{border-left:0;border-top:1px solid var(--line)}.kpi{padding:20px 4px}.more{grid-template-columns:repeat(2,minmax(0,1fr))}.more div:nth-child(3){border-left:0}.more div:nth-child(n+3){border-top:1px solid var(--edge)}.facts,.steps,.certs,.grid2{grid-template-columns:minmax(0,1fr)}.ctas{gap:10px}.ctas .btn{flex:1;justify-content:center;padding:14px 14px;font-size:15px;gap:8px}.pj,.sk{padding:22px}.cert{--cp:0px;display:grid;grid-template-columns:116px minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:16px;padding:0 16px 0 0;overflow:hidden}.cert .doc{grid-column:1;grid-row:1/-1;height:auto;min-height:168px;margin:0;padding:12px 10px 40px;border-radius:0}.cert h4{grid-column:2;margin-top:16px;font-size:19px}.cert .by,.cert p,.cert time{grid-column:2}.cert .by{font-size:14px}.cert p{margin:6px 0 0;font-size:15px}.cert time{margin:12px 0 14px;padding-top:10px;font-size:15px}.see{left:8px;right:8px;bottom:9px;justify-content:center;padding:6px 4px;font-size:12px}.cert.wide{padding:20px;grid-template-rows:none;overflow:visible}.aw{grid-template-columns:minmax(0,1fr) 88px;row-gap:12px}.aw .medal{display:none}.aw .who{grid-column:1;grid-row:2}.aw .docs{grid-column:2;grid-row:1/3;height:112px;padding:8px}.aw .docs img{height:76px}}
 @media(max-width:480px){.top .resume{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -335,6 +389,7 @@ textarea.cf-input{min-height:120px;resize:vertical}
       <a href="#about" data-s="about" class="on">ABOUT</a>
       <a href="#experience" data-s="experience">EXPERIENCE</a>
       <a href="#projects" data-s="projects">PROJECTS</a>
+      <a href="#portfolio" data-s="portfolio">PORTFOLIO</a>
       <a href="#skills" data-s="skills">SKILLS</a>
       <a href="#contact" data-s="contact">CONTACT</a>
       <span class="ink" aria-hidden="true"></span>
@@ -347,7 +402,7 @@ textarea.cf-input{min-height:120px;resize:vertical}
   </div>
   <div class="prog" aria-hidden="true"><i></i></div>
   <div class="drawer" id="drawer">
-    <a href="#about">ABOUT</a><a href="#experience">EXPERIENCE</a><a href="#projects">PROJECTS</a><a href="#skills">SKILLS</a><a href="#contact">CONTACT</a>
+    <a href="#about">ABOUT</a><a href="#experience">EXPERIENCE</a><a href="#projects">PROJECTS</a><a href="#portfolio">PORTFOLIO</a><a href="#skills">SKILLS</a><a href="#contact">CONTACT</a>
   </div>
 </header>
 
@@ -386,12 +441,7 @@ textarea.cf-input{min-height:120px;resize:vertical}
     <div class="cards3">
       <article data-io class="rv pc"><span class="num">01</span><h3>품질·클레임 개선</h3><p>고객사 청구 비용 90% 절감</p><div class="meter"><div class="track"><i style="width:90%"></i></div><b><span class="cnt" data-to="90">90</span><small>%</small></b></div></article>
       <article data-io class="rv pc"><span class="num">02</span><h3>입고·납기 관리</h3><p>공급사 납기 준수율 30~40% → 약 70%</p><div class="meter"><div class="track"><i style="width:70%"></i></div><b><span class="cnt" data-to="70">70</span><small>%</small></b></div></article>
-      <article data-io class="rv pc"><span class="num">03</span><h3>WMS 데이터 대시보드</h3><p>Power Query · Power Pivot</p>
-        <div class="minis" aria-hidden="true">
-          <svg viewBox="0 0 110 62"><rect class="box" width="110" height="62" fill="#e3ecfa"/><g fill="#3b78db"><rect class="mb" x="10" y="34" width="10" height="20"/><rect class="mb" x="26" y="26" width="10" height="28"/><rect class="mb" x="42" y="18" width="10" height="36"/><rect class="mb" x="58" y="14" width="10" height="40"/><rect class="mb" x="74" y="12" width="10" height="42"/><rect class="mb" x="90" y="10" width="10" height="44"/></g></svg>
-          <svg viewBox="0 0 62 62" style="flex:0 0 62px"><circle cx="31" cy="31" r="20" fill="none" stroke="#3b78db" stroke-width="10"/><circle cx="31" cy="31" r="20" fill="none" class="arc" stroke="#f28a1e" stroke-width="10" stroke-dasharray="30 126" transform="rotate(-90 31 31)"/></svg>
-          <svg viewBox="0 0 110 62"><rect width="110" height="62" fill="#e3ecfa"/><path class="spark" pathLength="1" d="M8 46l14-8 10 5 13-14 10 6 14-16 10 9 14-14" fill="none" stroke="#3b78db" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
-        </div></article>
+      <article data-io class="rv pc"><span class="num">03</span><h3>WMS 데이터 대시보드</h3><p>리포트 인력 10명 → 5명 (50% 절감)</p><div class="meter"><div class="track"><i style="width:50%"></i></div><b><span class="cnt" data-to="50">50</span><small>%</small></b></div></article>
     </div>
     <div class="more rv" data-io>
       <div><span>컨테이너 적입시간</span><strong>40분 → 20분</strong></div>
@@ -442,7 +492,26 @@ textarea.cf-input{min-height:120px;resize:vertical}
       <article data-io class="rv pj"><header><span class="num">01</span><span class="tag">단독 구축·관리</span></header><h3>품질·클레임·납기 이력 마스터 데이터 구축</h3><p>입고불량·해외불량·납기 미준수·케이스 오디트·라인 패트롤 이력이 실무자 PC와 서류에 흩어져 있던 것을 엑셀 마스터 자료로 통합했습니다. 누적 데이터로 수량부족이 클레임 대부분이라는 점을 찾아 bag 단위 입고 요청과 수량 자주검사로 연결했습니다.</p><div class="chips"><span>Excel</span><span>누적 패턴 분석</span><span>이력 5종 통합</span><span>중점검사품 선정</span></div><div class="result"><div>수량부족이 클레임 대부분임을 확인 → 입고 단위 조정·수량 자주검사</div></div></article>
       <article data-io class="rv pj"><header><span class="num">02</span><span class="tag">단독 제작</span></header><h3>PDA 스캔 검증 자동집계 엑셀 도구</h3><p>현대글로비스 요청으로 입고·피더·포장 완료 3종 집계 엑셀을 혼자 만들었습니다. WMS 데이터를 붙이면 오더+품번 기준으로 PDA 스캔과 대조해 OK·과다·부족·미스캔·중복 스캔을 자동 집계하고, 같은 바코드 반복 스캔으로 완료되던 PDA 오류도 찾아내 개선시켰습니다.</p><div class="chips"><span>Excel 함수</span><span>WMS·PDA 대조</span><span>중복 스캔 검출</span></div><div class="result"><div>인도 포장협력사 3곳 공통 보고 양식으로 채택</div></div></article>
       <article data-io class="rv pj"><header><span class="num">03</span><span class="tag">단독 기획·제작</span></header><h3>오더-실물 불일치 방지 시스템</h3><p>부품을 못 찾은 작업자가 다른 오더의 같은 품목을 비정규 티켓으로 재출력해 출하하는 오더 스와핑을 막으려, 미포장 리스트에 없는 품목을 PDA로 찍으면 바로 에러가 뜨는 엑셀 확인 시스템을 만들었습니다. 비정규 티켓 발행 이력 전산화도 글로비스에 공식 요청했습니다.</p><div class="chips"><span>PDA 스캔 확인</span><span>미포장 리스트 대조</span><span>Fool-Proof</span></div><div class="result"><div>오더 스와핑 하루 2~3건 → 거의 없음, 오선적률 1% → 0.5%</div></div></article>
-      <article data-io class="rv pj"><header><span class="num">04</span><span class="tag">단독 구축</span></header><h3>WMS 기반 공급사·입고 성과 대시보드</h3><p>고유키가 없던 WMS 원본 데이터(입고·불량·계량·순찰·감사)를 ORDER+PART NO 합성키로 연결하고 날짜·품목 차원 테이블을 분리했습니다. 입고 PPM, 불량 추이, 현장 감사, 공급사별 Worst 5 PPM을 한 화면에서 관리합니다.</p><div class="chips"><span>Power Query</span><span>Power Pivot</span><span>합성키 설계</span><span>Worst 5 PPM</span></div><div class="result"><div>리포트 인력 10명 → 5명</div></div></article>
+      <article data-io class="rv pj"><header><span class="num">04</span><span class="tag">단독 구축</span></header><h3>WMS 기반 공급사·입고 성과 대시보드</h3><p>고유키가 없던 WMS 원본 데이터(입고·불량·계량·순찰·감사)를 ORDER+PART NO 합성키로 연결하고 날짜·품목 차원 테이블을 분리했습니다. 입고 PPM, 불량 추이, 현장 감사, 공급사별 Worst 5 PPM을 한 화면에서 관리합니다.</p><div class="chips"><span>Power Query</span><span>Power Pivot</span><span>합성키 설계</span><span>Worst 5 PPM</span></div><div class="result"><div>리포트 인력 10명 → 5명</div><a class="go-pf" href="#portfolio">대시보드와 데이터 모델 보기 →</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="pf" id="portfolio">
+  <div class="wrap">
+    <p class="kicker"><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M6 0h6L6 16H0z" fill="#ff9f2f"/><path d="M16 0h6l-6 16h-6z" fill="#f28a1e"/></svg>PORTFOLIO</p>
+    <h2 class="sec-title">WMS 데이터 모델링 포트폴리오</h2>
+    <p class="sec-lead">WMS 기반 공급사·입고 성과 대시보드를 파워피벗 데이터 모델로 직접 설계하고 만들었습니다.</p>
+    <p class="meta"><span><b>구분</b> 인도법인 재직 중 개인 구축</span><span><b>도구</b> Excel · Power Query · Power Pivot(데이터 모델)</span><span><b>공개 기준</b> 공급사명·수치는 익명 처리</span></p>
+    <div class="shots">
+      <figure class="shot rv" data-io><div class="bar"><i></i><i></i><i></i><span>SUMMARY 대시보드</span><em>눌러서 크게 보기</em></div><button type="button" class="zoom wide-shot" data-full="img/dashboard.jpg" aria-label="대시보드 크게 보기"><img src="img/dashboard.jpg" alt="입고·품질·현장관리 통합 대시보드: Receiving PPM, Receipt NG, Receipt Trend, NG 유형, 현장 감사, 공급사별 Worst 5 PPM" loading="lazy"></button><figcaption><b>입고부터 현장관리까지 한 화면.</b> 입고 PPM, 불량 수량과 유형, 주차별 추이, 외부·내부 감사와 현장 순찰, 공급사별 Worst 5 PPM을 주차·날짜·공급사 슬라이서로 바로 걸러 봅니다.</figcaption></figure>
+      <figure class="shot rv" data-io><div class="bar"><i></i><i></i><i></i><span>Power Pivot 데이터 모델</span><em>눌러서 크게 보기</em></div><button type="button" class="zoom wide-shot" data-full="img/data_model.jpg" aria-label="데이터 모델 크게 보기"><img src="img/data_model.jpg" alt="파워피벗 데이터 모델: 합성키로 연결한 팩트 테이블과 날짜·공급사·부서 차원 테이블" loading="lazy"></button><figcaption><b>고유키가 없던 원본을 잇는 구조.</b> RECEIPT·NG_PART·WEIGHING·LINE_PATROL·AUDIT 팩트 테이블을 ORDER+PART NO 합성키로 연결하고, DATE·WEEK·SUPPLIER·DEPARTMENT를 차원 테이블로 분리했습니다.</figcaption></figure>
+    </div>
+    <div class="story rv" data-io>
+      <div><span>배경</span><p>WMS에서 뽑은 RECEIPT(입고), NG PART(불량), WEIGHING(계량), LINE PATROL(현장순찰), AUDIT(외부·내부) 원본 데이터는 테이블마다 고유키가 없어 파워피벗에서 관계를 맺을 수 없었습니다.</p></div>
+      <div><span>해결</span><p>ORDER + PART NO를 조합한 합성 슈퍼키를 설계해 팩트 테이블을 연결하고, DATE_TABLE·PART LIST를 차원 테이블로 분리해 스타 스키마에 가까운 구조로 다시 짰습니다.</p></div>
+      <div class="key"><span>결과</span><p>입고 오차, 현장 순찰 이슈, 공급사별 리스크를 따로 취합하지 않고 바로 보게 됐고, 데이터 전처리·리포트 인력은 10명에서 5명으로 줄었습니다. 입고·품질·현장 운영 판단도 이 화면을 기준으로 내렸습니다.</p></div>
+      <div><span>한계 및 다음 단계</span><p>데이터가 늘수록 합성키를 손으로 관리해야 하는 한계가 보였습니다. 그래서 SQL을 공부해 SQLD를 땄고, 다음 목표는 이 대시보드를 SQL 기반으로 다시 만드는 것입니다.</p></div>
     </div>
   </div>
 </section>
@@ -458,21 +527,22 @@ textarea.cf-input{min-height:120px;resize:vertical}
       <div data-io class="rv sk"><h3>데이터 분석 및 자동화</h3><span class="en-sub">DATA &amp; AUTOMATION</span><p>흩어진 현장 데이터를 모아 집계하고 시각화</p><div class="chips"><span>Power Query 전처리</span><span>Power Pivot 데이터 모델</span><span>SQL (SQLD)</span><span>Excel 자동집계 도구</span><span>ADsP</span></div><div class="foot">리포트 인력 10명 → 5명</div></div>
     </div>
 
-    <div class="subhead"><h3>자격증 및 어학</h3><span>물류·통관·데이터 자격과 영어</span></div>
+        <div class="subhead"><h3>자격증 및 어학</h3><span>카드를 누르면 실제 자격증을 볼 수 있습니다</span></div>
     <div class="certs">
-      <article data-io class="rv cert"><div class="ic"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="11" r="7"/><path d="M9.5 16.5 8 26l6-3 6 3-1.5-9.5"/></svg></div><h4>물류관리사</h4><div class="by">국토교통부</div><p>물류 전반을 다루는 국가자격</p><time>2021.07</time></article>
-      <article data-io class="rv cert"><div class="ic"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 11 14 5l10 6M6 11v11M22 11v11M11 11v11M17 11v11M3 24h22"/></svg></div><h4>보세사</h4><div class="by">관세청</div><p>보세구역 화물 관리 국가자격</p><time>2025.08</time></article>
-      <article data-io class="rv cert"><div class="ic"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10"/><path d="M4 14h20M14 4c3 3 4.5 6.3 4.5 10S17 21 14 24M14 4c-3 3-4.5 6.3-4.5 10S11 21 14 24"/></svg></div><h4>원산지관리사</h4><div class="by">한국원산지정보원</div><p>FTA 원산지 판정·증빙 관리</p><time>2025.09</time></article>
-      <article data-io class="rv cert"><div class="ic"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 23h20M7 23v-7M12 23V9M17 23v-9M22 23V5"/></svg></div><h4>ADsP</h4><div class="by">한국데이터산업진흥원</div><p>데이터분석 준전문가</p><time>2026.03</time></article>
-      <article data-io class="rv cert"><div class="ic"><svg viewBox="0 0 28 28" aria-hidden="true"><ellipse cx="14" cy="7" rx="9" ry="3.5"/><path d="M5 7v14c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5V7M5 14c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5"/></svg></div><h4>SQLD</h4><div class="by">한국데이터산업진흥원</div><p>SQL 개발자</p><time>2026.12</time></article>
-      <article data-io class="rv cert hl"><div class="ic"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 6h18v12H12l-5 4v-4H5z"/><path d="M9 11h10M9 14h6"/></svg></div><h4>OPIc AL</h4><div class="by">Advanced Low (ACTFL)</div><p>인도 3년 2개월간 교육·회의·감사 대응을 영어로 수행</p><time>2026.11</time></article>
+      <article data-io class="rv cert"><button type="button" class="doc zoom" data-full="img/certs/logistics.jpg" data-cap="물류관리사 · 국토교통부 · 2021.08.18 취득" aria-label="물류관리사 자격증 크게 보기"><img src="img/certs/logistics_t.jpg" alt="물류관리사 자격증 사본" loading="lazy"><span class="see"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>자격증 보기</span></button><h4>물류관리사</h4><div class="by">국토교통부</div><p>물류 전반을 다루는 국가자격</p><time>2021.08</time></article>
+      <article data-io class="rv cert"><button type="button" class="doc zoom" data-full="img/certs/bonded.jpg" data-cap="보세사 · 관세청 · 2025.08.21 교부" aria-label="보세사 자격증 크게 보기"><img src="img/certs/bonded_t.jpg" alt="보세사 자격증 사본" loading="lazy"><span class="see"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>자격증 보기</span></button><h4>보세사</h4><div class="by">관세청</div><p>보세구역 화물 관리 국가자격</p><time>2025.08</time></article>
+      <article data-io class="rv cert"><button type="button" class="doc zoom" data-full="img/certs/origin.jpg" data-cap="원산지관리사 · 한국원산지정보원 · 2025.09.19 취득" aria-label="원산지관리사 자격증 크게 보기"><img src="img/certs/origin_t.jpg" alt="원산지관리사 자격증 사본" loading="lazy"><span class="see"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>자격증 보기</span></button><h4>원산지관리사</h4><div class="by">한국원산지정보원</div><p>FTA 원산지 판정·증빙 관리</p><time>2025.09</time></article>
+      <article data-io class="rv cert"><button type="button" class="doc zoom" data-full="img/certs/adsp.jpg" data-cap="ADsP 데이터분석 준전문가 · 한국데이터산업진흥원 · 2026.03.06 합격" aria-label="ADsP 자격증 크게 보기"><img src="img/certs/adsp_t.jpg" alt="ADsP 자격증 사본" loading="lazy"><span class="see"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>자격증 보기</span></button><h4>ADsP</h4><div class="by">한국데이터산업진흥원</div><p>데이터분석 준전문가</p><time>2026.03</time></article>
+      <article data-io class="rv cert"><button type="button" class="doc zoom" data-full="img/certs/sqld.jpg" data-cap="SQLD SQL 개발자 · 한국데이터산업진흥원 · 2026.12.04 합격" aria-label="SQLD 자격증 크게 보기"><img src="img/certs/sqld_t.jpg" alt="SQLD 자격증 사본" loading="lazy"><span class="see"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>자격증 보기</span></button><h4>SQLD</h4><div class="by">한국데이터산업진흥원</div><p>SQL 개발자</p><time>2026.12</time></article>
+      <article data-io class="rv cert"><button type="button" class="doc zoom" data-full="img/certs/mktest.jpg" data-cap="매경TEST 우수(600점) 성적인증서 · 매일경제신문사 · 2026.04.24" aria-label="매경TEST 우수 자격증 크게 보기"><img src="img/certs/mktest_t.jpg" alt="매경TEST 성적인증서 사본" loading="lazy"><span class="see"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>자격증 보기</span></button><h4>매경TEST 우수</h4><div class="by">매일경제신문사</div><p>경제·경영 이해력 인증 (600점)</p><time>2026.04</time></article>
+      <article data-io class="rv cert hl wide"><div class="ic"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 6h18v12H12l-5 4v-4H5z"/><path d="M9 11h10M9 14h6"/></svg></div><div><h4>OPIc AL</h4><div class="by">Advanced Low (ACTFL)</div><p>인도 3년 2개월간 교육·회의·감사 대응을 영어로 수행</p></div><time>2026.11</time></article>
     </div>
 
-    <div class="subhead"><h3>수상</h3><span>폴리텍 스마트물류과 재학 중 (2026)</span></div>
+    <div class="subhead"><h3>수상</h3><span>폴리텍 스마트물류과 재학 중 (2026) · 상장의 다른 팀원 이름은 가렸습니다</span></div>
     <div class="awards">
-      <article data-io class="rv aw"><div class="medal"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h10v6a5 5 0 0 1-10 0z"/><path d="M9 6H5a4 4 0 0 0 4 5M19 6h4a4 4 0 0 1-4 5M14 15v4M10 23h8M11 19h6"/></svg></div><div><h4>ILRC 물류로봇 경진대회 대표이사상</h4><p>분류 부문 · 3인 팀 PM · 생성형 AI로 아두이노 분류로봇 제어 코드 작성</p></div><div class="who"><b>(주)쿠팡풀필먼트서비스</b>2026.06</div></article>
-      <article data-io class="rv aw"><div class="medal"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7a3 3 0 0 1 3 3v15a2.5 2.5 0 0 0-2.5-2.5H4zM24 5h-7a3 3 0 0 0-3 3v15a2.5 2.5 0 0 1 2.5-2.5H24z"/></svg></div><div><h4>물류 학술대회 장려상 (2건)</h4><p>롯데글로벌로지스 시장 확대전략 연구 (PESTLE·SWOT) · 5인 팀 PM</p></div><div class="who"><b>한국산업기술융합학회 · 한국해운물류학회</b>2026.06~07</div></article>
-      <article data-io class="rv aw"><div class="medal"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="17" r="7"/><path d="M10 4l4 6 4-6M14 14v6"/></svg></div><div><h4>하이테크과정 프로젝트작품 경진대회 은상</h4><p>CJ대한통운·쿠팡 물류 인프라·네트워크 빅데이터 비교 연구 · 6인 팀 · 영어 발표</p></div><div class="who"><b>한국폴리텍대학</b>2026.11</div></article>
+      <article data-io class="rv aw"><div class="medal"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h10v6a5 5 0 0 1-10 0z"/><path d="M9 6H5a4 4 0 0 0 4 5M19 6h4a4 4 0 0 1-4 5M14 15v4M10 23h8M11 19h6"/></svg></div><div><h4>ILRC 물류로봇 경진대회 대표이사상</h4><p>분류 부문 · 3인 팀 PM · 생성형 AI로 아두이노 분류로봇 제어 코드 작성</p><a class="news" href="https://www.klnews.co.kr/news/articleView.html?idxno=321401" target="_blank" rel="noopener">대회 관련 기사 · 물류신문 ↗</a></div><div class="who"><b>(주)쿠팡풀필먼트서비스</b>2026.06</div><button type="button" class="docs zoom" data-full="img/certs/ilrc.jpg" data-cap="ILRC 물류로봇 경진대회 대표이사상 · 쿠팡풀필먼트서비스 · 2026.06.05" aria-label="ILRC 대표이사상 상장 크게 보기"><img src="img/certs/ilrc_t.jpg" alt="ILRC 대표이사상 상장 사본" loading="lazy"><span>보기</span></button></article>
+      <article data-io class="rv aw"><div class="medal"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7a3 3 0 0 1 3 3v15a2.5 2.5 0 0 0-2.5-2.5H4zM24 5h-7a3 3 0 0 0-3 3v15a2.5 2.5 0 0 1 2.5-2.5H24z"/></svg></div><div><h4>물류 학술대회 장려상 (2건)</h4><p>롯데글로벌로지스 시장 확대전략 연구 (PESTLE·SWOT) · 5인 팀 PM</p></div><div class="who"><b>한국산업기술융합학회 · 한국해운물류학회</b>2026.06</div><button type="button" class="docs zoom" data-full="img/certs/kitc.jpg|img/certs/kasl.jpg" data-cap="장려상 2건 · 한국산업기술융합학회 2026.06.11 · 한국해운물류학회 2026.06.05" aria-label="학술대회 장려상 상장 2장 크게 보기"><img src="img/certs/kitc_t.jpg" alt="한국산업기술융합학회 장려상 상장 사본" loading="lazy"><img src="img/certs/kasl_t.jpg" alt="한국해운물류학회 장려상 상장 사본" loading="lazy"><span>보기</span></button></article>
+      <article data-io class="rv aw"><div class="medal"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="17" r="7"/><path d="M10 4l4 6 4-6M14 14v6"/></svg></div><div><h4>하이테크과정 프로젝트작품 경진대회 은상</h4><p>CJ대한통운·쿠팡 물류 인프라·네트워크 빅데이터 비교 연구 · 6인 팀 · 영어 발표</p></div><div class="who"><b>한국폴리텍대학</b>2026.11</div><button type="button" class="docs zoom" data-full="img/certs/poly.jpg" data-cap="하이테크과정 프로젝트작품 경진대회 은상 · 한국폴리텍대학 · 2026.11.02" aria-label="프로젝트작품 경진대회 은상 상장 크게 보기"><img src="img/certs/poly_t.jpg" alt="은상 상장 사본" loading="lazy"><span>보기</span></button></article>
     </div>
   </div>
 </section>
@@ -512,6 +582,8 @@ textarea.cf-input{min-height:120px;resize:vertical}
 </main>
 <a class="mcta" href="#contact" id="mcta">채용 제안 보내기 <svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
 
+<dialog class="lb" id="lb" aria-label="이미지 크게 보기"><div class="lb-in"><figure><div class="lb-set" id="lb-set"></div><figcaption id="lb-cap"></figcaption></figure></div><span class="hint">밖을 누르거나 Esc로 닫기</span><button type="button" class="x" id="lb-x" aria-label="닫기">×</button></dialog>
+
 <footer class="foot-band">
   <div class="wrap">
     <div>
@@ -546,6 +618,20 @@ textarea.cf-input{min-height:120px;resize:vertical}
       if(r.ok&&t.includes('pdf')){rs.forEach(a=>{a.href='resume.pdf';a.setAttribute('download','백동훈_이력서.pdf')})}else fallback();
     }).catch(fallback);
   }catch(e){fallback()}
+  // 포트폴리오 이미지 크게 보기
+  const lb=document.getElementById('lb'),set=document.getElementById('lb-set'),cap=document.getElementById('lb-cap');
+  document.querySelectorAll('.zoom').forEach(b=>b.addEventListener('click',()=>{
+    const alts=[...b.querySelectorAll('img')].map(i=>i.alt);
+    set.replaceChildren(...b.dataset.full.split('|').map((u,i)=>{const im=new Image();im.src=u;im.alt=alts[i]||alts[0]||'';im.decoding='async';return im}));
+    cap.textContent=b.dataset.cap||'';
+    lb.classList.toggle('docs',!b.classList.contains('wide-shot'));
+    lb.querySelector('.lb-in').scrollTop=0;
+    if(lb.showModal)lb.showModal();else lb.setAttribute('open','');
+    window.dispatchEvent(new CustomEvent('pf-zoom',{detail:b.getAttribute('aria-label')}))}));
+  document.querySelectorAll('.cert,.aw').forEach(c=>{const z=c.querySelector('.zoom');if(!z)return;c.classList.add('has-doc');c.addEventListener('click',e=>{if(!e.target.closest('a,button'))z.click()})});
+  const shut=()=>{if(lb.close)lb.close();else lb.removeAttribute('open')};
+  document.getElementById('lb-x').addEventListener('click',shut);
+  lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-in')||e.target===set||e.target.tagName==='FIGURE')shut()});
   // 언어를 바꿔도 링크 꼬리표(?ref=)와 보던 섹션을 그대로 유지
   document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',()=>{if(!a.classList.contains('on'))a.href=a.getAttribute('href').split(/[?#]/)[0]+location.search+location.hash}));
 }
@@ -664,7 +750,7 @@ const secIO = new IntersectionObserver((es) => {
     if (e.isIntersecting && !seen.has(e.target.id)) { seen.add(e.target.id); track("section_view", { section: e.target.id }); secIO.unobserve(e.target); }
   });
 }, { threshold: 0.4 });
-["about", "experience", "projects", "skills", "contact"].forEach((id) => { const s = document.getElementById(id); if (s) secIO.observe(s); });
+["about", "experience", "projects", "portfolio", "skills", "contact"].forEach((id) => { const s = document.getElementById(id); if (s) secIO.observe(s); });
 document.addEventListener("click", (e) => {
   const a = e.target.closest("a,button");
   if (!a) return;
@@ -675,6 +761,7 @@ document.addEventListener("click", (e) => {
   else if (a.closest(".lang") && !a.classList.contains("on")) track("lang_switch", { to: a.getAttribute("lang") || "" });
   else if (a.id === "mcta") track("sticky_cta_click");
 });
+addEventListener("pf-zoom", (e) => track("image_zoom", { image: String(e.detail || "").slice(0, 40) }));
 const boot = () => setTimeout(() => { startAnalytics(); logRefVisit(); }, 800);
 if (document.readyState === "complete") boot(); else addEventListener("load", boot);
 
